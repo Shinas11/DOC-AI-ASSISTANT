@@ -1,0 +1,54 @@
+<h2 mat-dialog-title class="dialog-title">
+    <mat-icon color="primary">upload_file</mat-icon> Upload HR Document
+  </h2>
+
+  <mat-dialog-content class="dialog-content">
+    <!-- Drop Area / File Input Area -->
+    <div 
+      class="file-drop-zone" 
+      [class.has-error]="errorMessage" 
+      (click)="fileInput.click()">
+      
+      <mat-icon class="upload-icon">cloud_upload</mat-icon>
+      <p class="primary-text">Click to browse or drag and drop your file</p>
+      <p class="hint-text">Supported formats: PDF, DOC, DOCX (Max 2MB)</p>
+      
+      <input 
+        #fileInput 
+        type="file" 
+        accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" 
+        (change)="onFileSelected($event)" 
+        style="display: none" />
+    </div>
+
+    <!-- Selected File Preview -->
+    <div *ngIf="selectedFile" class="selected-file-card">
+      <mat-icon class="file-icon">
+        {{ selectedFile.name.endsWith('.pdf') ? 'picture_as_pdf' : 'description' }}
+      </mat-icon>
+      <div class="file-details">
+        <span class="file-name">{{ selectedFile.name }}</span>
+        <span class="file-size">{{ getFormattedSize(selectedFile.size) }}</span>
+      </div>
+      <button mat-icon-button color="warn" (click)="removeFile($event)">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="errorMessage" class="error-banner">
+      <mat-icon color="warn">error_outline</mat-icon>
+      <span>{{ errorMessage }}</span>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="dialog-actions">
+    <button mat-button (click)="onCancel()">Cancel</button>
+    <button 
+      mat-flat-button 
+      color="primary" 
+      [disabled]="!selectedFile || !!errorMessage" 
+      (click)="onSave()">
+      Save & Upload
+    </button>
+  </mat-dialog-actions>

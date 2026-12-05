@@ -1,0 +1,45 @@
+<mat-toolbar class="google-header">
+    <button mat-icon-button (click)="drawer.toggle()">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <span class="app-title">HR Workspace AI</span>
+
+    <!-- Google-Style Floating Search Bar -->
+    <div class="search-container">
+      <mat-icon class="search-icon">search</mat-icon>
+      <input 
+        type="text" 
+        placeholder="Search policy docs, benefits, or employee handbooks..." 
+        [(ngModel)]="searchQuery" 
+        (keyup.enter)="onSearch()" />
+      <button mat-icon-button *ngIf="searchQuery" (click)="searchQuery=''">
+        <mat-icon>clear</mat-icon>
+      </button>
+    </div>
+
+    <span class="spacer"></span>
+    <button mat-flat-button color="primary" (click)="onFileUpload()">
+      <mat-icon>upload_file</mat-icon> Upload HR File
+    </button>
+  </mat-toolbar>
+
+  <mat-drawer-container class="app-drawer-container">
+    <mat-drawer #drawer mode="side" opened class="app-drawer">
+      <div class="nav-item active"><mat-icon>description</mat-icon> My Documents</div>
+      <div class="nav-item"><mat-icon>psychology</mat-icon> AI Assistant</div>
+      <div class="nav-item"><mat-icon>history</mat-icon> Recent Searches</div>
+    </mat-drawer>
+
+    <mat-drawer-content class="app-content">
+      <!-- Results Section -->
+      <mat-card *ngIf="searchResults.length > 0" class="results-card">
+        <h3>Retrieved HR Context</h3>
+        <div *ngFor="let result of searchResults" class="result-chunk">
+          <div class="file-badge">
+            <mat-icon>picture_as_pdf</mat-icon> {{ result.metadata.fileName }}
+          </div>
+          <p>{{ result.content }}</p>
+        </div>
+      </mat-card>
+    </mat-drawer-content>
+  </mat-drawer-container>

@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate # Change to 'update' in dev, keep 'validate' in prod
+  ai:
+    ollama:
+      base-url: ${OLLAMA_BASE_URL}
+    vectorstore:
+      pgvector:
+        initialize-schema: false # Change to 'true' in dev, keep 'false' in prod
