@@ -20,9 +20,7 @@ public class DocumentController {
     }
 
     @PostMapping("/upload")
-    public ResponseEntity<?> upload(
-            @RequestParam("file") MultipartFile file) {
-
+    public ResponseEntity<?> upload(@RequestParam("file") MultipartFile file, @RequestParam("userId") Long userId) {
         try {
             int chunks =
                     documentService.processDocument(file);

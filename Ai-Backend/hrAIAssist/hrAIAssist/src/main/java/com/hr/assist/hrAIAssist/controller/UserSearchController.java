@@ -19,12 +19,8 @@ public class UserSearchController {
     }
 
     @PostMapping
-    public ResponseEntity<SearchResponse> search(
-            @Valid @RequestBody SearchRequest request) {
-
-        SearchResponse response =
-                ragService.search(request.query());
-
+    public ResponseEntity<SearchResponse> search( @Valid @RequestBody SearchRequest request) {
+        SearchResponse response =ragService.search(request.query());
         return ResponseEntity.ok(response);
     }
 }

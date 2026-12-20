@@ -28,8 +28,7 @@ public class RagService {
 
     public SearchResponse search(String query) {
 
-        List<Document> documents =
-                vectorStore.similaritySearch(
+        List<Document> documents =vectorStore.similaritySearch(
                         SearchRequest.builder()
                                 .query(query)
                                 .topK(5)
@@ -87,24 +86,15 @@ public class RagService {
                         .call()
                         .content();
 
-        List<SourceResponse> sources =
-                documents.stream()
+        List<SourceResponse> sources =documents.stream()
                         .map(document ->
                                 new SourceResponse(
-                                        String.valueOf(
-                                                document.getMetadata()
-                                                        .get("source")
-                                        ),
-                                        document.getMetadata()
-                                                .get("chunkNumber")
+                                        String.valueOf(document.getMetadata().get("source")),
+                                        document.getMetadata().get("chunkNumber")
                                 )
                         )
-                        .distinct()
-                        .toList();
+                        .distinct().toList();
 
-        return new SearchResponse(
-                answer,
-                sources
-        );
+        return new SearchResponse( answer,sources);
     }
 }

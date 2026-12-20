@@ -35,3 +35,22 @@
   .app-content { padding: 24px; background: #f8f9fa; }
   .result-chunk { background: #fff; border: 1px solid #e0e0e0; padding: 16px; border-radius: 8px; margin-bottom: 12px; }
   .file-badge { display: flex; align-items: center; gap: 6px; font-weight: bold; font-size: 13px; color: #5f6368; margin-bottom: 8px; }
+
+
+  .loader-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+  color: #5f6368;
+  font-size: 14px;
+}
+
+.error-banner {
+  padding: 12px 16px;
+  margin: 16px 0;
+  border-radius: 8px;
+  background-color: #fce8e6;
+  color: #c5221f;
+  font-size: 14px;
+}
