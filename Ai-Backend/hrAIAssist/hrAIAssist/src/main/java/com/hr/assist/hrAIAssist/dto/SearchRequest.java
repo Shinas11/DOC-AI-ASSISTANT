@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 public record SearchRequest(
 
         @NotBlank(message = "Query is required")
-        String query
-
+        String query,
+        Integer userUid
 ) {
 }

@@ -31,15 +31,26 @@
     </mat-drawer>
 
     <mat-drawer-content class="app-content">
-      <!-- Results Section -->
-      <mat-card *ngIf="searchResults.length > 0" class="results-card">
-        <h3>Retrieved HR Context</h3>
-        <div *ngFor="let result of searchResults" class="result-chunk">
-          <div class="file-badge">
-            <mat-icon>picture_as_pdf</mat-icon> {{ result.metadata.fileName }}
-          </div>
-          <p>{{ result.content }}</p>
-        </div>
-      </mat-card>
-    </mat-drawer-content>
+  <!-- Loading Indicator -->
+  <div *ngIf="isLoading" class="loader-container">
+    <mat-spinner diameter="36"></mat-spinner>
+    <span>Searching HR documents...</span>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage && !isLoading" class="error-banner">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Results Section -->
+  <mat-card *ngIf="!isLoading && searchResults.length > 0" class="results-card">
+    <h3>Retrieved HR Context</h3>
+    <div *ngFor="let result of searchResults" class="result-chunk">
+      <div class="file-badge" *ngIf="result?.metadata?.fileName">
+        <mat-icon>picture_as_pdf</mat-icon> {{ result.metadata?.fileName }}
+      </div>
+      <p>{{ result.answer || result.content || result.text }}</p>
+    </div>
+  </mat-card>
+</mat-drawer-content>
   </mat-drawer-container>

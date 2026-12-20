@@ -4,6 +4,7 @@ import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { FileUploadService } from '../service/file-upload-service';
 
 @Component({
   selector: 'app-file-upload',
@@ -15,7 +16,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
     MatDialogModule,
     MatButtonModule,
     MatIconModule,
-    MatProgressBarModule
+    MatProgressBarModule,
   ],
 })
 export class FileUpload {
@@ -29,7 +30,7 @@ export class FileUpload {
     'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
   ];
 
-  constructor(private dialogRef: MatDialogRef<FileUpload>) {}
+  constructor(private dialogRef: MatDialogRef<FileUpload>,private readonly fileUploadService:FileUploadService) {}
 
   onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
@@ -81,5 +82,18 @@ export class FileUpload {
     if (this.selectedFile && !this.errorMessage) {
       this.dialogRef.close(this.selectedFile);
     }
+  
+    const payload={file:this.selectedFile || null, userId:1}
+     this.fileUploadService.uploadFile(payload)
+      .subscribe({
+        next: (response) => {
+          console.log('Upload successful:', response);
+          alert('File uploaded successfully!');
+        },
+        error: (error) => {
+          console.error('Upload failed:', error);
+          alert('File upload failed!');
+        }
+      });
   }
 }

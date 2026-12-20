@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
 import { MatCardModule } from '@angular/material/card';
 import { FormsModule } from '@angular/forms';
@@ -11,6 +11,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule, MatDialog } from '@angular/material/dialog';
 import { FileUpload } from '../file-upload/file-upload';
+import { SearchService } from '../service/search-service';
+import { finalize } from 'rxjs';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   imports: [
@@ -24,7 +27,8 @@ import { FileUpload } from '../file-upload/file-upload';
     MatButtonModule,
     MatCardModule,
     MatTableModule,
-    MatDialogModule
+    MatDialogModule,
+    MatProgressSpinnerModule
   ],
   selector: 'app-hr-search',
   styleUrl: './hr-search.css',
@@ -36,7 +40,7 @@ export class HrSearch {
   searchQuery = '';
   searchResults: any[] = [];
 
-  constructor(private dialog: MatDialog){}
+  constructor(private dialog: MatDialog,private readonly _searchService:SearchService){}
 
   onFileUpload() {
     this.openUploadDialog();
@@ -63,7 +67,47 @@ export class HrSearch {
     // this.http.post('/api/hr/upload', formData).subscribe(...);
   }
 
-  onSearch() {
-    // GET /api/hr/search?query=...
+
+
+// Inside your component class:
+private cdr = inject(ChangeDetectorRef);
+
+isLoading = false;
+errorMessage = '';
+
+onSearch() {
+  if (!this.searchQuery?.trim()) {
+    return;
   }
+
+  this.isLoading = true;
+  this.errorMessage = '';
+  this.searchResults = [];
+
+  this._searchService
+    .searchDocument({ query: this.searchQuery, userId: 1 })
+    .pipe(
+      finalize(() => {
+        this.isLoading = false;
+        this.cdr.detectChanges(); // Forces UI to hide the loader immediately
+      })
+    )
+    .subscribe({
+      next: (data: any) => {
+        if (Array.isArray(data)) {
+          this.searchResults = data;
+        } else if (data) {
+          this.searchResults = [data];
+        } else {
+          this.searchResults = [];
+        }
+        this.cdr.detectChanges(); // Forces UI to show results immediately
+      },
+      error: (err) => {
+        console.error('Search failed:', err);
+        this.errorMessage = 'Failed to fetch HR context. Please try again.';
+        this.cdr.detectChanges();
+      }
+    });
+}
 }
